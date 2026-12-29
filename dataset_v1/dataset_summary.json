@@ -1,0 +1,322 @@
+{
+  "n_rirs": 1494,
+  "n_corpora": 21,
+  "n_room_groups": 103,
+  "n_acoustic_states": 696,
+  "otakaari_5_locked_split": "train",
+  "octave_bands_hz": [
+    125,
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "rt60_range_s": [
+    0.102,
+    7.62
+  ],
+  "drr_8ms_range_db": [
+    -30.73,
+    20.51
+  ],
+  "parquet": {
+    "total_parquet_mb": 145.94,
+    "splits": {
+      "train": {
+        "n_rirs": 1052,
+        "n_rooms": 66,
+        "n_states": 467,
+        "shards": [
+          {
+            "file": "train-00000-of-00001.parquet",
+            "rows": 1052,
+            "mb": 95.23
+          }
+        ]
+      },
+      "val": {
+        "n_rirs": 195,
+        "n_rooms": 15,
+        "n_states": 69,
+        "shards": [
+          {
+            "file": "val-00000-of-00001.parquet",
+            "rows": 195,
+            "mb": 14.32
+          }
+        ]
+      },
+      "test": {
+        "n_rirs": 247,
+        "n_rooms": 22,
+        "n_states": 160,
+        "shards": [
+          {
+            "file": "test-00000-of-00001.parquet",
+            "rows": 247,
+            "mb": 36.39
+          }
+        ]
+      }
+    }
+  },
+  "by_corpus": {
+    "aachen_air": {
+      "license_spdx": "MIT",
+      "n_rirs": 127,
+      "n_rooms": 9,
+      "n_states": 16,
+      "rt60_min_s": 0.127,
+      "rt60_median_s": 0.778,
+      "rt60_max_s": 7.62,
+      "drr_min_db": -8.56,
+      "drr_max_db": 20.51
+    },
+    "arni_aalto": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 72,
+      "n_rooms": 1,
+      "n_states": 72,
+      "rt60_min_s": 0.426,
+      "rt60_median_s": 0.633,
+      "rt60_max_s": 1.354,
+      "drr_min_db": -8.94,
+      "drr_max_db": 2.87
+    },
+    "but_reverbdb": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 192,
+      "n_rooms": 8,
+      "n_states": 192,
+      "rt60_min_s": 0.375,
+      "rt60_median_s": 0.936,
+      "rt60_max_s": 1.699,
+      "drr_min_db": -21.02,
+      "drr_max_db": 15.13
+    },
+    "churchir": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 4.036,
+      "rt60_median_s": 4.091,
+      "rt60_max_s": 4.252,
+      "drr_min_db": -13.67,
+      "drr_max_db": 0.11
+    },
+    "darmstadt_helsinki": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 279,
+      "n_rooms": 19,
+      "n_states": 44,
+      "rt60_min_s": 0.251,
+      "rt60_median_s": 0.519,
+      "rt60_max_s": 1.195,
+      "drr_min_db": -5.19,
+      "drr_max_db": 18.1
+    },
+    "dechorate": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 88,
+      "n_rooms": 1,
+      "n_states": 11,
+      "rt60_min_s": 0.149,
+      "rt60_median_s": 0.263,
+      "rt60_max_s": 0.603,
+      "drr_min_db": -7.58,
+      "drr_max_db": 13.02
+    },
+    "detmold_srir": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 3,
+      "n_states": 24,
+      "rt60_min_s": 0.944,
+      "rt60_median_s": 1.313,
+      "rt60_max_s": 3.04,
+      "drr_min_db": -8.08,
+      "drr_max_db": 8.77
+    },
+    "flair": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 0.257,
+      "rt60_median_s": 0.324,
+      "rt60_max_s": 0.435,
+      "drr_min_db": -4.21,
+      "drr_max_db": 4.44
+    },
+    "homula_rir": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 0.82,
+      "rt60_median_s": 0.836,
+      "rt60_max_s": 0.858,
+      "drr_min_db": -2.29,
+      "drr_max_db": 4.57
+    },
+    "ieee_ace": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 14,
+      "n_rooms": 7,
+      "n_states": 14,
+      "rt60_min_s": 0.353,
+      "rt60_median_s": 0.456,
+      "rt60_max_s": 1.494,
+      "drr_min_db": -2.28,
+      "drr_max_db": 12.2
+    },
+    "ir64_car": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 21,
+      "n_rooms": 1,
+      "n_states": 7,
+      "rt60_min_s": 0.102,
+      "rt60_median_s": 0.307,
+      "rt60_max_s": 0.397,
+      "drr_min_db": -3.34,
+      "drr_max_db": 2.71
+    },
+    "meshrir": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 0.356,
+      "rt60_median_s": 0.372,
+      "rt60_max_s": 0.392,
+      "drr_min_db": 3.39,
+      "drr_max_db": 6.89
+    },
+    "motus_aalto": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 72,
+      "n_rooms": 1,
+      "n_states": 6,
+      "rt60_min_s": 0.361,
+      "rt60_median_s": 0.561,
+      "rt60_max_s": 1.172,
+      "drr_min_db": -8.89,
+      "drr_max_db": 5.89
+    },
+    "mrtd_coupled": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 72,
+      "n_rooms": 3,
+      "n_states": 72,
+      "rt60_min_s": 0.269,
+      "rt60_median_s": 0.657,
+      "rt60_max_s": 2.696,
+      "drr_min_db": -30.73,
+      "drr_max_db": 8.29
+    },
+    "nbi_auditorium": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 1.024,
+      "rt60_median_s": 1.04,
+      "rt60_max_s": 1.059,
+      "drr_min_db": -5.77,
+      "drr_max_db": -2.33
+    },
+    "ok5_workspaces": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 222,
+      "n_rooms": 24,
+      "n_states": 24,
+      "rt60_min_s": 0.305,
+      "rt60_median_s": 0.835,
+      "rt60_max_s": 3.088,
+      "drr_min_db": -7.35,
+      "drr_max_db": 13.55
+    },
+    "openair_r1_reactor": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 1,
+      "n_rooms": 1,
+      "n_states": 1,
+      "rt60_min_s": 4.816,
+      "rt60_median_s": 4.816,
+      "rt60_max_s": 4.816,
+      "drr_min_db": -10.36,
+      "drr_max_db": -10.36
+    },
+    "sauna_aalto": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 0.223,
+      "rt60_median_s": 0.265,
+      "rt60_max_s": 0.288,
+      "drr_min_db": 9.43,
+      "drr_max_db": 9.83
+    },
+    "st_nicholas_chapel": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 24,
+      "n_rooms": 1,
+      "n_states": 24,
+      "rt60_min_s": 3.784,
+      "rt60_median_s": 4.116,
+      "rt60_max_s": 4.27,
+      "drr_min_db": -30.42,
+      "drr_max_db": 1.57
+    },
+    "th_koeln_srir": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 18,
+      "n_rooms": 3,
+      "n_states": 3,
+      "rt60_min_s": 0.78,
+      "rt60_median_s": 0.97,
+      "rt60_max_s": 1.18,
+      "drr_min_db": -5.72,
+      "drr_max_db": 6.21
+    },
+    "tu_ilmenau_srir": {
+      "license_spdx": "CC-BY-4.0",
+      "n_rirs": 124,
+      "n_rooms": 15,
+      "n_states": 42,
+      "rt60_min_s": 0.447,
+      "rt60_median_s": 0.75,
+      "rt60_max_s": 2.291,
+      "drr_min_db": -4.45,
+      "drr_max_db": 4.62
+    }
+  },
+  "hygiene_totals": {
+    "inspected": 3367,
+    "accepted_pre_curation": 2852,
+    "rejected": 515,
+    "reasons": {
+      "clipped_waveform": 5,
+      "dc_corrupt": 6,
+      "insufficient_octave_bands": 172,
+      "low_inr_or_invalid_decay": 281,
+      "post_flac_invalid": 4,
+      "post_trim_rt60_drift": 47
+    }
+  },
+  "ace_oracle_summary": {
+    "raw_wav_n": 14,
+    "raw_wav_t30_median_rel_err_pct": 0.0479,
+    "raw_wav_t20_median_rel_err_pct": 0.0333,
+    "raw_wav_drr_mae_db": 0.00108,
+    "packaged_flac_n": 14,
+    "packaged_flac_t30_median_rel_err_pct": 0.2619,
+    "packaged_flac_t20_median_rel_err_pct": 0.0568,
+    "packaged_flac_drr_mae_db": 0.00132
+  },
+  "qa_sheet": "dataset_v1/qa_acoustic_audit.png"
+}

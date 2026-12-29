@@ -1,0 +1,166 @@
+{
+  "total_inspected": 3367,
+  "total_accepted_pre_curation": 2852,
+  "total_rejected": 515,
+  "totals_by_reason": {
+    "clipped_waveform": 5,
+    "dc_corrupt": 6,
+    "insufficient_octave_bands": 172,
+    "low_inr_or_invalid_decay": 281,
+    "post_flac_invalid": 4,
+    "post_trim_rt60_drift": 47
+  },
+  "per_corpus": {
+    "aachen_air": {
+      "inspected": 214,
+      "accepted_pre_curation": 200,
+      "rejected_total": 14,
+      "reasons": {
+        "low_inr_or_invalid_decay": 14
+      }
+    },
+    "arni_aalto": {
+      "inspected": 108,
+      "accepted_pre_curation": 108,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "but_reverbdb": {
+      "inspected": 777,
+      "accepted_pre_curation": 672,
+      "rejected_total": 105,
+      "reasons": {
+        "insufficient_octave_bands": 9,
+        "low_inr_or_invalid_decay": 96
+      }
+    },
+    "churchir": {
+      "inspected": 90,
+      "accepted_pre_curation": 90,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "darmstadt_helsinki": {
+      "inspected": 869,
+      "accepted_pre_curation": 554,
+      "rejected_total": 315,
+      "reasons": {
+        "clipped_waveform": 5,
+        "dc_corrupt": 6,
+        "insufficient_octave_bands": 162,
+        "low_inr_or_invalid_decay": 142
+      }
+    },
+    "dechorate": {
+      "inspected": 165,
+      "accepted_pre_curation": 165,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "detmold_srir": {
+      "inspected": 38,
+      "accepted_pre_curation": 24,
+      "rejected_total": 14,
+      "reasons": {
+        "post_trim_rt60_drift": 14
+      }
+    },
+    "flair": {
+      "inspected": 90,
+      "accepted_pre_curation": 90,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "homula_rir": {
+      "inspected": 50,
+      "accepted_pre_curation": 50,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "ieee_ace": {
+      "inspected": 14,
+      "accepted_pre_curation": 14,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "ir64_car": {
+      "inspected": 32,
+      "accepted_pre_curation": 21,
+      "rejected_total": 11,
+      "reasons": {
+        "low_inr_or_invalid_decay": 11
+      }
+    },
+    "meshrir": {
+      "inspected": 45,
+      "accepted_pre_curation": 45,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "motus_aalto": {
+      "inspected": 96,
+      "accepted_pre_curation": 94,
+      "rejected_total": 2,
+      "reasons": {
+        "post_trim_rt60_drift": 2
+      }
+    },
+    "mrtd_coupled": {
+      "inspected": 167,
+      "accepted_pre_curation": 163,
+      "rejected_total": 4,
+      "reasons": {
+        "insufficient_octave_bands": 1,
+        "low_inr_or_invalid_decay": 3
+      }
+    },
+    "nbi_auditorium": {
+      "inspected": 78,
+      "accepted_pre_curation": 78,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "ok5_workspaces": {
+      "inspected": 280,
+      "accepted_pre_curation": 232,
+      "rejected_total": 48,
+      "reasons": {
+        "low_inr_or_invalid_decay": 15,
+        "post_flac_invalid": 4,
+        "post_trim_rt60_drift": 29
+      }
+    },
+    "openair_r1_reactor": {
+      "inspected": 1,
+      "accepted_pre_curation": 1,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "sauna_aalto": {
+      "inspected": 63,
+      "accepted_pre_curation": 63,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "st_nicholas_chapel": {
+      "inspected": 46,
+      "accepted_pre_curation": 46,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "th_koeln_srir": {
+      "inspected": 18,
+      "accepted_pre_curation": 18,
+      "rejected_total": 0,
+      "reasons": {}
+    },
+    "tu_ilmenau_srir": {
+      "inspected": 126,
+      "accepted_pre_curation": 124,
+      "rejected_total": 2,
+      "reasons": {
+        "post_trim_rt60_drift": 2
+      }
+    }
+  }
+}
