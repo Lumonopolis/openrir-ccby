@@ -27,9 +27,23 @@ The three Parquet shards total 145.94 MiB. The 103 room groups (696 state IDs) s
 
 ## Quickstart
 
+For training and evaluation loops (no `datasets` version pin needed):
+
 ```bash
-pip install "datasets==3.6.0" soundfile librosa
+pip install openrir-ccby
 ```
+
+```python
+from openrir_ccby import OpenRIRSampler
+
+rooms = OpenRIRSampler.from_hub("train", target_sr=16000)
+wet, rir = rooms.convolve(dry_16k, sr=16000, rt60_range=(0.2, 0.9))
+
+# Sample a measured near-field / far-field pair from the exact same physical room:
+near_rir, far_rir = rooms.sample_same_room_pair(min_drr_gap_db=4.0)
+```
+
+Or load the Parquet dataset directly with Hugging Face `datasets`:
 
 ```python
 from datasets import load_dataset

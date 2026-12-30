@@ -340,3 +340,28 @@ def test_built_hf_parquet_dataset_integrity() -> None:
     # Ensure verbatim MIT license notice for Aachen AIR is bundled in the repo
     mit_notice = PROJ_ROOT / "licenses" / "AACHEN_AIR_MIT_LICENSE.txt"
     assert mit_notice.exists() and "MIT License" in mit_notice.read_text(encoding="utf-8")
+
+
+def test_openrir_sampler_zero_shift_and_same_room_drr_pairs() -> None:
+    data_dir = PROJ_ROOT / "dataset_v1" / "hf_dataset" / "data"
+    if not (data_dir / "test-00000-of-00001.parquet").is_file():
+        pytest.skip("Built HF Parquet not present yet")
+
+    from openrir_ccby import OpenRIRSampler
+
+    sampler = OpenRIRSampler.from_local(data_dir, split="test", target_sr=16000)
+    assert len(sampler) == 247
+
+    rng = np.random.default_rng(123)
+    near, far = sampler.sample_same_room_pair(min_drr_gap_db=4.0, rt60_range=(0.2, 2.0), rng=rng)
+    assert near.room_id == far.room_id
+    assert near.sr == 16000 and far.sr == 16000
+    assert near.drr_8ms_db is not None and far.drr_8ms_db is not None
+    assert (near.drr_8ms_db - far.drr_8ms_db) >= 4.0
+
+    dry = np.zeros(3200, dtype=np.float32)
+    dry[800] = 1.0
+    wet, used = sampler.convolve(dry, sr=16000, rir=near)
+    assert used.id == near.id
+    assert wet.shape == dry.shape
+    assert abs(int(np.argmax(np.abs(wet))) - 800) <= 1
