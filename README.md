@@ -45,6 +45,10 @@ near_rir, far_rir = rooms.sample_same_room_pair(min_drr_gap_db=4.0)
 
 Or load the Parquet dataset directly with Hugging Face `datasets`:
 
+```bash
+pip install "datasets==3.6.0" soundfile librosa
+```
+
 ```python
 from datasets import load_dataset
 
