@@ -4,7 +4,7 @@ Train and test ASR, dereverberation, speech enhancement, VAD, and room-estimatio
 
 ![OpenRIR-CCBY — 1,494 measured room responses from 21 collections](docs/assets/openrir-hero.png)
 
-[Listening Space](https://huggingface.co/spaces/Lumonopolis/openrir-ccby) · [Hugging Face Dataset](https://huggingface.co/datasets/Lumonopolis/openrir-ccby) · [Methodology](docs/METHODOLOGY.md) · [Source collections](docs/CORPORA.md) · [Excluded corpora](EXCLUDED_CORPORA.md)
+[Listening Space](https://huggingface.co/spaces/Lumonopolis/openrir-ccby) · [Hugging Face Dataset](https://huggingface.co/datasets/Lumonopolis/openrir-ccby) · [Benchmarks](BENCHMARKS.md) · [Methodology](docs/METHODOLOGY.md) · [Source collections](docs/CORPORA.md) · [Excluded corpora](EXCLUDED_CORPORA.md)
 
 ## Why use it
 
@@ -14,7 +14,7 @@ Train and test ASR, dereverberation, speech enhancement, VAD, and room-estimatio
 
 ## Splits
 
-Each of the 103 room groups sits in a single split. Collections measured on the same Aalto University campus (`ok5_workspaces`, `mrtd_coupled`, `motus_aalto`, and `arni_aalto`) and the `dechorate` variable-wall lab are held together in `train`, so no room from those collections appears in `val` or `test`.
+Each of the 103 room groups sits in a single split. Collections measured on the same Aalto University campus (`ok5_workspaces`, `mrtd_coupled`, `motus_aalto`, `arni_aalto`, and `sauna_aalto`) and the `dechorate` variable-wall lab are held together in `train`, so no room from those collections appears in `val` or `test`.
 
 | Split | Responses | Room groups | State IDs | Size |
 |---|---:|---:|---:|---:|
@@ -36,8 +36,14 @@ pip install openrir-ccby
 ```python
 from openrir_ccby import OpenRIRSampler
 
-rooms = OpenRIRSampler.from_hub("train", target_sr=16000)
-wet, rir = rooms.convolve(dry_16k, sr=16000, rt60_range=(0.2, 0.9))
+rooms = OpenRIRSampler.from_hub("train", target_sr=16000, seed=42)
+wet, rir = rooms.convolve(dry_16k, sr=16000, rt60_range=(0.2, 0.9), snr_db=(5.0, 20.0))
+
+# Batched zero-shift convolution (cached partitioned RFFT bank, optional zero-copy `out=`):
+wet_batch, batch_rirs = rooms.convolve_batch(dry_batch_16k, sr=16000, workers=2)
+
+# Find top-5 measured acoustic twins in (log10 RT60, DRR, C50) space:
+twins = rooms.match_acoustics(rt60_s=0.65, drr_db=3.5, c50_db=8.0, k=5)
 
 # Sample a measured near-field / far-field pair from the exact same physical room:
 near_rir, far_rir = rooms.sample_same_room_pair(min_drr_gap_db=4.0)
@@ -69,6 +75,7 @@ openrir convolve --rir-id aachen_air__aula_carolina__0000 --in dry.wav --out wet
 
 ## Documentation
 
+- [Benchmarks](BENCHMARKS.md) — UPOLA convolution throughput, 138.15 MiB train-bank RAM, and all-1,052 `float64` parity.
 - [Source collections and citations](docs/CORPORA.md) — all 21 collections, native sample rates, acoustic ranges, and citations.
 - [Methodology and schema](docs/METHODOLOGY.md) — 76-column Parquet schema, ISO 3382-1 computation, filtering counts, and IEEE ACE verification.
 - [Excluded corpora](EXCLUDED_CORPORA.md) — candidate datasets omitted for license restrictions, archive contradictions, synthetic-only scope, or truncated lengths.

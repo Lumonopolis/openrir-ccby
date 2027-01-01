@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openrir-ccby"
-version = "0.2.1"
+version = "0.3.0"
 description = "Primary-source-verified MIT/CC0/CC-BY-4.0 real room impulse response collection with ISO 3382-1 acoustic ground truth"
 readme = "README.md"
 license = {text = "Apache-2.0"}

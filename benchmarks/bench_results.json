@@ -1,0 +1,53 @@
+{
+  "env": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.12",
+    "omp_num_threads": "2",
+    "openblas_num_threads": "2"
+  },
+  "utterance_s": 3.0,
+  "sample_rate_hz": 16000,
+  "train_bank_rirs": 1052,
+  "rir_duration_mean_s": {
+    "population_1052": 1.514,
+    "baseline_128": 1.532,
+    "eval_384": 1.492,
+    "same_room_stratified_24": 1.594
+  },
+  "pocketfft_floor_12x8192_f32": {
+    "latency_ms": 0.408,
+    "throughput_utt_per_s": 2449.6
+  },
+  "bank_preload_s": 2.626,
+  "bank_memory_bytes": 144858604,
+  "bank_memory_mib": 138.15,
+  "parity_all_1052_train_rirs": {
+    "median_max_abs_diff": 2.98e-07,
+    "p99_max_abs_diff": 5.487e-06,
+    "worst_max_abs_diff": 6.959e-06,
+    "worst_rir_id": "churchir__churchir_sanctuary__0014"
+  },
+  "throughput_utt_per_s": {
+    "baseline_cold_48k_flac_resample_f64": 287.6,
+    "baseline_warm_48k_resample_f64": 379.4,
+    "baseline_warm_16k_f64_fftconvolve": 689.3,
+    "upola_single_call_1core": 1602.8,
+    "upola_single_call_1core_zerocopy": 1609.1,
+    "upola_single_call_1core_filtered_rt60": 1643.2,
+    "upola_batch64_1core_zerocopy": 1611.0,
+    "upola_batch64_2core_zerocopy": 2854.0,
+    "upola_batch64_2core_same_room_stratified": 2718.3
+  },
+  "speedup_vs_baseline": {
+    "single_1core_vs_cold48k": 5.59,
+    "single_1core_vs_warm48k": 4.24,
+    "single_1core_vs_warm16k": 2.33,
+    "batch64_2core_vs_cold48k": 9.92,
+    "batch64_2core_vs_warm48k": 7.52,
+    "batch64_2core_vs_warm16k": 4.14,
+    "batch64_2core_same_room_vs_cold48k": 9.45
+  },
+  "match_acoustics_cold_latency_us": 65.1,
+  "match_acoustics_cold_bank_bytes_after_1000_queries": 0
+}

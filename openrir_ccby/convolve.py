@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.signal import fftconvolve, resample_poly
 import soundfile as sf
+from scipy.signal import fftconvolve, resample_poly
 
 from .provenance import assert_row_provenance_clean
 
@@ -28,13 +28,17 @@ def convolve_aligned(
     x = np.asarray(dry_wav, dtype=np.float64)
     if x.ndim > 1:
         x = np.mean(x, axis=-1)
+    else:
+        x = x.reshape(-1)
+    if x.size == 0:
+        return np.zeros(0, dtype=np.float32)
     h = np.asarray(rir_wav, dtype=np.float64).reshape(-1)
     peak_idx = int(direct_peak_idx)
 
     if rir_sr != dry_sr:
         g = math.gcd(int(rir_sr), int(dry_sr))
         h = resample_poly(h, int(dry_sr) // g, int(rir_sr) // g)
-        peak_idx = int(round(peak_idx * (float(dry_sr) / float(rir_sr))))
+        peak_idx = round(peak_idx * (float(dry_sr) / float(rir_sr)))
 
     # Normalize RIR energy so convolution preserves approximate perceptual level before optional peak ceiling
     h_energy = float(np.sqrt(np.sum(h * h)))
@@ -48,7 +52,7 @@ def convolve_aligned(
     if preserve_length and wet.size < x.size:
         wet = np.pad(wet, (0, x.size - wet.size))
 
-    if peak_dbfs is not None:
+    if peak_dbfs is not None and wet.size > 0:
         pk = float(np.max(np.abs(wet)))
         ceil_lin = 10.0 ** (peak_dbfs / 20.0)
         if pk > ceil_lin:
